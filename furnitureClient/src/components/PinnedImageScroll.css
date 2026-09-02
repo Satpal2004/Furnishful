@@ -1,0 +1,208 @@
+/* ══════════════════════════════════════════════════════════
+   PinnedImageScroll — Styles
+   ══════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap');
+
+/* ── Section container ──────────────────────────────────── */
+.pinned-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ── Image stack ────────────────────────────────────────── */
+.pinned-section__images {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.pinned-slide {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+
+.pinned-slide__img {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+
+/* ── Overlay (gradient vignette) ────────────────────────── */
+.pinned-section__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0.08) 35%,
+    rgba(0, 0, 0, 0.15) 60%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+/* ── Text content ───────────────────────────────────────── */
+.pinned-section__content {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.pinned-section__heading {
+  position: absolute;
+  margin: 0;
+  padding: 0 1.5rem;
+  color: #fff;
+  font-size: clamp(2.4rem, 7.5vw, 6.5rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-align: center;
+  max-width: 900px;
+  text-shadow:
+    0 2px 20px rgba(0, 0, 0, 0.35),
+    0 8px 40px rgba(0, 0, 0, 0.15);
+  will-change: transform, opacity;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Slide counter ──────────────────────────────────────── */
+.pinned-section__counter {
+  position: absolute;
+  top: 2rem;
+  right: 2.5rem;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pinned-section__counter-nums {
+  position: relative;
+  display: inline-flex;
+  width: 1.4em;
+  height: 1.2em;
+  overflow: hidden;
+}
+
+.pinned-section__counter-num {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform, opacity;
+}
+
+.pinned-section__counter-sep {
+  opacity: 0.4;
+  margin: 0 0.1em;
+}
+
+.pinned-section__counter-total {
+  opacity: 0.5;
+}
+
+/* ── Scroll indicator ───────────────────────────────────── */
+.pinned-section__indicator {
+  position: absolute;
+  bottom: 2.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  will-change: transform, opacity;
+}
+
+.pinned-section__indicator-label {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.pinned-section__indicator-track {
+  width: 1px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pinned-section__indicator-dot {
+  width: 100%;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 1px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: indicatorBounce 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes indicatorBounce {
+  0%,
+  100% {
+    top: 0;
+    opacity: 1;
+  }
+  50% {
+    top: calc(100% - 16px);
+    opacity: 0.4;
+  }
+}
+
+/* ── Responsive tweaks ──────────────────────────────────── */
+@media (max-width: 768px) {
+  .pinned-section__heading {
+    padding: 0 1.25rem;
+    max-width: 100%;
+  }
+
+  .pinned-section__counter {
+    top: 1.25rem;
+    right: 1.25rem;
+    font-size: 0.7rem;
+  }
+
+  .pinned-section__indicator {
+    bottom: 1.5rem;
+  }
+
+  .pinned-section__indicator-label {
+    font-size: 0.55rem;
+  }
+
+  .pinned-section__indicator-track {
+    height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pinned-section__heading {
+    font-size: clamp(1.8rem, 10vw, 3rem);
+    letter-spacing: -0.02em;
+  }
+}
