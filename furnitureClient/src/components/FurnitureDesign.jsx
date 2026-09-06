@@ -3,11 +3,19 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ParagraphReveal from './ParagraphReveal';
 
+import Shelf from '../assets/images/selves.jpg';
+import Table from '../assets/images/table.jpg';
+import Dining from '../assets/images/dining.jpg';
+import Kitchen from '../assets/images/kitchen.jpg';
+import Cabinate from '../assets/images/cabinate.jpg';
+import Bed from '../assets/images/bed.jpg';
+
+
 gsap.registerPlugin(ScrollTrigger);
 
 const Furnitures = [
   {
-    image: '/src/assets/images/selves.jpg',
+    image: Shelf,
     speed: -0.18,
     top: '23%',
     left: '2.3%',
@@ -15,7 +23,7 @@ const Furnitures = [
     height: '42.2%',
   },
   {
-    image: '/src/assets/images/table.jpg',
+    image: Table,
     speed: -0.18,
     top: '70%',
     left: '2.3%',
@@ -23,7 +31,7 @@ const Furnitures = [
     height: '33.8%',
   },
   {
-    image: '/src/assets/images/dining.jpg',
+    image: Dining,
     speed: 0.22,
     top: '49%',
     left: '27.5%',
@@ -31,7 +39,7 @@ const Furnitures = [
     height: '46.5%',
   },
   {
-    image: '/src/assets/images/kitchen.jpg',
+    image: Kitchen,
     speed: 0.28,
     top: '30.9%',
     left: '50.8%',
@@ -39,7 +47,7 @@ const Furnitures = [
     height: '48.5%',
   },
   {
-    image: '/src/assets/images/cabinate.jpg',
+    image: Cabinate,
     speed: -0.24,
     top: '13.3%',
     left: '79.4%',
@@ -47,7 +55,7 @@ const Furnitures = [
     height: '30.6%',
   },
   {
-    image: '/src/assets/images/bed.jpg',
+    image: Bed,
     speed: 0.12,
     top: '56.9%',
     left: '79.4%',
