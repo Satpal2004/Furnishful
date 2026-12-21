@@ -227,4 +227,4 @@ The visual direction is a premium, editorial furniture storefront using warm bei
 
 ## License
 
-No license has been selected in this repository documentation. Add a license file and update this section only after choosing the project's license.
+No license has been selected in this repository documentation.
