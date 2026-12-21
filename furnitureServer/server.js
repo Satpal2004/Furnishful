@@ -14,9 +14,14 @@ import contactRoutes from "./routes/contactRoutes.js";
 
 import configuratorRoutes from './routes/configuratorRoutes.js';
 
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
 
 dotenv.config();
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const app = express();
 
 app.use(cors());
@@ -32,7 +37,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/products", productRoutes);
 app.use("/api/categories", categoryRoutes);
-app.use("/images", express.static("public/images"));
+app.use("/images", express.static(path.join(__dirname, "images")));
 app.use("/api/admin", adminUserRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/orders", orderRoutes);
@@ -45,15 +50,17 @@ app.use('/api/configurator', configuratorRoutes);
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
-  try {
-    await connectDB();
+    try {
+        await connectDB();
 
-    app.listen(PORT, () => {
-      console.log(`Server running on http://localhost:${PORT}`);
-    });
-  } catch (error) {
-    console.error("Failed to start server:", error.message);
-  }
+        app.listen(PORT, "0.0.0.0", () => {
+            console.log(`Server listening on port ${PORT}`);
+        });
+
+    } catch (error) {
+        console.error("Failed to start server:", error.message);
+        process.exit(1);
+    }
 };
 
 startServer();
