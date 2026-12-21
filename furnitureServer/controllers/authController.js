@@ -89,6 +89,13 @@ export const login = async (req, res) => {
       });
     }
 
+    if (typeof email !== "string" || typeof password !== "string") {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid input format",
+      });
+    }
+
     const user = await User.findOne({
       email: email.toLowerCase(),
     });
